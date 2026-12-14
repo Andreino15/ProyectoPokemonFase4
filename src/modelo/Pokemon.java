@@ -75,6 +75,19 @@ public class Pokemon extends Carta {
         this.evolucionoEsteTurno = true;
     }
 
+    public int getReduccionRetirada() {
+        return reduccionRetirada;
+    }
+
+    public void restaurarEstadoEnCampo(int ps, int reduccionRetirada, int energias,
+                                       String etapa, boolean entroEsteTurno, boolean evolucionoEsteTurno) {
+        this.ps = ps;
+        this.reduccionRetirada = reduccionRetirada;
+        this.energias = energias;
+        this.etapaActual = etapa;
+        this.entroEsteTurno = entroEsteTurno;
+        this.evolucionoEsteTurno = evolucionoEsteTurno;
+    }
     public String getEtapa() {
         return etapaActual;
     }
