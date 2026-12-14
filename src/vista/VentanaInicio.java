@@ -2,6 +2,7 @@ package vista;
 
 import controlador.ControladorJuego;
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -23,11 +24,12 @@ public class VentanaInicio extends JFrame {
     private JComboBox<String> seleccionarMazo1;
     private JComboBox<String> seleccionarMazo2;
     private JButton botonIniciar;
+    private JButton botonCargarPartida;
 
     public VentanaInicio(ControladorJuego controlador) {
 
         setTitle("Configuracion");
-        setSize(520, 340);
+        setSize(560, 360);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -46,8 +48,9 @@ public class VentanaInicio extends JFrame {
 
         JLabel textoMazo1 = new JLabel("Mazo Jugador 1:");
         String[] opcionesMazos = {
-            "1 - Mazo Electrico y Agua",
-            "2 - Mazo Fuego y Agua"
+            "1 - Mazo Fuego y Electrico",
+            "2 - Mazo Agua e Incoloro",
+            "3 - Cargar Mazo desde archivo (.txt)"
         };
         seleccionarMazo1 = new JComboBox<String>(opcionesMazos);
 
@@ -69,11 +72,17 @@ public class VentanaInicio extends JFrame {
 
         add(panelFormulario, BorderLayout.CENTER);
 
-        JPanel panelBoton = new JPanel();
-        panelBoton.setBorder(BorderFactory.createEmptyBorder(5, 10, 15, 10));
+        JPanel panelBoton = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
+        panelBoton.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
+
         botonIniciar = new JButton("Iniciar Partida");
         botonIniciar.setFont(new Font("Arial", Font.BOLD, 14));
+
+        botonCargarPartida = new JButton("Cargar Partida (.txt)");
+        botonCargarPartida.setFont(new Font("Arial", Font.PLAIN, 14));
+
         panelBoton.add(botonIniciar);
+        panelBoton.add(botonCargarPartida);
 
         add(panelBoton, BorderLayout.SOUTH);
 
@@ -83,7 +92,45 @@ public class VentanaInicio extends JFrame {
                 String nombre2 = nombreJugador2.getText();
                 int mazo1 = seleccionarMazo1.getSelectedIndex() + 1;
                 int mazo2 = seleccionarMazo2.getSelectedIndex() + 1;
-                controlador.crearPartida(nombre1, mazo1, nombre2, mazo2);
+
+                String rutaMazo1 = "";
+                if (mazo1 == 3) {
+                    rutaMazo1 = JOptionPane.showInputDialog(
+                        VentanaInicio.this,
+                        "Ingresa la ruta del mazo para Jugador 1:",
+                        "datos/mazo_ejemplo.txt"
+                    );
+                    if (rutaMazo1 == null) {
+                        return;
+                    }
+                }
+
+                String rutaMazo2 = "";
+                if (mazo2 == 3) {
+                    rutaMazo2 = JOptionPane.showInputDialog(
+                        VentanaInicio.this,
+                        "Ingresa la ruta del mazo para Jugador 2:",
+                        "datos/mazo_ejemplo.txt"
+                    );
+                    if (rutaMazo2 == null) {
+                        return;
+                    }
+                }
+
+                controlador.crearPartidaConArchivos(nombre1, mazo1, rutaMazo1, nombre2, mazo2, rutaMazo2);
+            }
+        });
+
+        botonCargarPartida.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String ruta = JOptionPane.showInputDialog(
+                    VentanaInicio.this,
+                    "Ingresa la ruta del archivo de partida guardada:",
+                    "datos/partida_guardada.txt"
+                );
+                if (ruta != null) {
+                    controlador.cargarPartidaDesdeArchivo(ruta);
+                }
             }
         });
     }
