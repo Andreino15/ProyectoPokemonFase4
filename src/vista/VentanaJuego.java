@@ -64,6 +64,8 @@ public class VentanaJuego extends JFrame {
     private JButton btnAtacar;
     private JButton btnTerminarTurno;
     private JButton btnReemplazarDebilitado;
+    private JButton btnGuardarPartida;
+    private JButton btnGuardarMazo;
 
     private JTextArea areaRegistro;
     private JPanel panelCartasMano;
@@ -75,7 +77,7 @@ public class VentanaJuego extends JFrame {
         manoOculta = false;
 
         setTitle("Arena de Batalla");
-        setSize(1120, 740);
+        setSize(1120, 760);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(8, 8));
@@ -183,7 +185,7 @@ public class VentanaJuego extends JFrame {
         JPanel panelDerecho = new JPanel(new BorderLayout(6, 6));
         panelDerecho.setPreferredSize(new Dimension(340, 0));
 
-        JPanel panelBotones = new JPanel(new GridLayout(9, 1, 4, 4));
+        JPanel panelBotones = new JPanel(new GridLayout(11, 1, 4, 4));
         panelBotones.setBorder(BorderFactory.createTitledBorder("Acciones del Turno"));
 
         btnElegirInicial = new JButton("Elegir Pokemon Activo Inicial");
@@ -195,6 +197,8 @@ public class VentanaJuego extends JFrame {
         btnAtacar = new JButton("Atacar");
         btnReemplazarDebilitado = new JButton("Elegir Reemplazo de Banca");
         btnTerminarTurno = new JButton("Terminar Turno");
+        btnGuardarPartida = new JButton("Guardar Partida (.txt)");
+        btnGuardarMazo = new JButton("Guardar Mazo Actual (.txt)");
 
         panelBotones.add(btnElegirInicial);
         panelBotones.add(btnBajarBanca);
@@ -205,6 +209,8 @@ public class VentanaJuego extends JFrame {
         panelBotones.add(btnAtacar);
         panelBotones.add(btnReemplazarDebilitado);
         panelBotones.add(btnTerminarTurno);
+        panelBotones.add(btnGuardarPartida);
+        panelBotones.add(btnGuardarMazo);
 
         panelDerecho.add(panelBotones, BorderLayout.NORTH);
 
@@ -358,7 +364,7 @@ public class VentanaJuego extends JFrame {
                 String[] opciones = new String[numeroAtaques];
                 opciones[0] = activo.getNombreAtaque1() + " Costo: " + activo.getCostoEnergia1() + " | Daño: " + activo.getDanoAtaque1();
                 if (numeroAtaques == 2) {
-                    opciones[1] = activo.getNombreAtaque2() + " Costo: " + activo.getCostoEnergia2() + " | Daño: " + activo.getDanoAtaque2() ;
+                    opciones[1] = activo.getNombreAtaque2() + " Costo: " + activo.getCostoEnergia2() + " | Daño: " + activo.getDanoAtaque2();
                 }
                 int eleccion = JOptionPane.showOptionDialog(
                     VentanaJuego.this,
@@ -415,6 +421,37 @@ public class VentanaJuego extends JFrame {
                 indiceCartaSeleccionada = -1;
                 controlador.terminarTurno();
                 mostrarTransicionTurno(controlador.getJuego().getJugadorActivo().getNombre());
+            }
+        });
+
+        btnGuardarPartida.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String ruta = JOptionPane.showInputDialog(
+                    VentanaJuego.this,
+                    "Ruta donde guardar la partida:",
+                    "datos/partida_guardada.txt"
+                );
+                if (ruta != null) {
+                    controlador.guardarPartidaEnArchivo(ruta);
+                }
+            }
+        });
+
+        btnGuardarMazo.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Juego juego = controlador.getJuego();
+                int numJugador = 1;
+                if (juego.getJugadorActivo() == juego.getJugador2()) {
+                    numJugador = 2;
+                }
+                String ruta = JOptionPane.showInputDialog(
+                    VentanaJuego.this,
+                    "Ruta donde guardar el mazo de " + juego.getJugadorActivo().getNombre() + ":",
+                    "datos/mi_mazo.txt"
+                );
+                if (ruta != null) {
+                    controlador.guardarMazoJugador(numJugador, ruta);
+                }
             }
         });
     }
@@ -540,6 +577,8 @@ public class VentanaJuego extends JFrame {
         }
         btnAtacar.setEnabled(puedeAtacar);
         btnTerminarTurno.setEnabled(turnoNormal);
+        btnGuardarPartida.setEnabled(turnoNormal);
+        btnGuardarMazo.setEnabled(turnoNormal);
     }
 
     private void actualizarManoVisual(Jugador jugador) {
