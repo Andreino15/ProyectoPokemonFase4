@@ -19,25 +19,46 @@ public class VistaConsola implements VistaJuego {
         lector = new Scanner(System.in);
     }
 
-    
     public void setControlador(ControladorJuego controlador) {
         this.controlador = controlador;
     }
 
-    
     public void iniciar() {
         System.out.println("---- SIMULADOR POKEMON ----");
 
         while (controlador.getJuego() == null) {
-            System.out.print("Nombre Jugador 1: ");
-            String nombre1 = lector.nextLine();
-            int mazo1 = pedirNumeroMazo(1);
+            System.out.println("1 - Nueva Partida");
+            System.out.println("2 - Cargar Partida Guardada (.txt)");
+            System.out.print("Elige una opcion: ");
+            int inicio = leerEntero();
 
-            System.out.print("Nombre Jugador 2: ");
-            String nombre2 = lector.nextLine();
-            int mazo2 = pedirNumeroMazo(2);
+            if (inicio == 2) {
+                System.out.print("Ruta del archivo de partida (ej: datos/partida_guardada.txt): ");
+                String ruta = lector.nextLine();
+                controlador.cargarPartidaDesdeArchivo(ruta);
+            } else if (inicio == 1) {
+                System.out.print("Nombre Jugador 1: ");
+                String nombre1 = lector.nextLine();
+                int mazo1 = pedirNumeroMazo(1);
+                String rutaMazo1 = "";
+                if (mazo1 == 3) {
+                    System.out.print("Ruta del archivo de mazo J1 (ej: datos/mazo_ejemplo.txt): ");
+                    rutaMazo1 = lector.nextLine();
+                }
 
-            controlador.crearPartida(nombre1, mazo1, nombre2, mazo2);
+                System.out.print("Nombre Jugador 2: ");
+                String nombre2 = lector.nextLine();
+                int mazo2 = pedirNumeroMazo(2);
+                String rutaMazo2 = "";
+                if (mazo2 == 3) {
+                    System.out.print("Ruta del archivo de mazo J2 (ej: datos/mazo_ejemplo.txt): ");
+                    rutaMazo2 = lector.nextLine();
+                }
+
+                controlador.crearPartidaConArchivos(nombre1, mazo1, rutaMazo1, nombre2, mazo2, rutaMazo2);
+            } else {
+                mostrarError("Opcion no valida");
+            }
         }
 
         buclePreparacion();
@@ -46,11 +67,12 @@ public class VistaConsola implements VistaJuego {
 
     private int pedirNumeroMazo(int numeroJugador) {
         int mazo = 0;
-        while (mazo < 1 || mazo > 2) {
-            System.out.println("Mazos disponibles " + numeroJugador + ":");
-            System.out.println("1 - Mazo Electrico y Agua");
-            System.out.println("2 - Mazo Fuego y Agua");
-            System.out.print("Elige mazo (1-2): ");
+        while (mazo < 1 || mazo > 3) {
+            System.out.println("Mazos disponibles Jugador " + numeroJugador + ":");
+            System.out.println("1 - Mazo Fuego y Electrico");
+            System.out.println("2 - Mazo Agua e Incoloro");
+            System.out.println("3 - Cargar Mazo desde archivo (.txt)");
+            System.out.print("Elige mazo (1-3): ");
             mazo = leerEntero();
         }
         return mazo;
@@ -81,6 +103,8 @@ public class VistaConsola implements VistaJuego {
             System.out.println("5 - Retirar Pokemon Activo");
             System.out.println("6 - Atacar");
             System.out.println("7 - Terminar Turno");
+            System.out.println("8 - Guardar Partida en archivo (.txt)");
+            System.out.println("9 - Guardar Mazo actual en archivo (.txt)");
             System.out.print("Selecciona una opcion: ");
 
             int opcion = leerEntero();
@@ -120,7 +144,7 @@ public class VistaConsola implements VistaJuego {
                 } else {
                     for (int i = 0; i < actual.getBanca().size(); i++) {
                         Pokemon p = actual.getBanca().get(i);
-                        System.out.println((i + 1) + " - " + p.getNombre()  + p.getPs() + "/" + p.getPsMaximos() );
+                        System.out.println((i + 1) + " - " + p.getNombre() + " " + p.getPs() + "/" + p.getPsMaximos());
                     }
                     System.out.print("Elige Pokemon de banca que pasara a activo: ");
                     int indiceBanca = leerEntero() - 1;
@@ -128,11 +152,11 @@ public class VistaConsola implements VistaJuego {
                 }
             } else if (opcion == 6) {
                 Pokemon activo = actual.getPokemonActivo();
-                System.out.println("1 - " + activo.getNombreAtaque1() + " Costo: " + activo.getCostoEnergia1() + " | Daño: " + activo.getDanoAtaque1() );
+                System.out.println("1 - " + activo.getNombreAtaque1() + " Costo: " + activo.getCostoEnergia1() + " | Daño: " + activo.getDanoAtaque1());
                 int maxAtaques = 1;
                 if (activo.getNombreAtaque2() != null) {
                     maxAtaques = 2;
-                    System.out.println("2 - " + activo.getNombreAtaque2() + "  Costo: " + activo.getCostoEnergia2() + " | daño: " + activo.getDanoAtaque2() );
+                    System.out.println("2 - " + activo.getNombreAtaque2() + " Costo: " + activo.getCostoEnergia2() + " | Daño: " + activo.getDanoAtaque2());
                 }
                 System.out.print("Elige numero de ataque: ");
                 int ataque = leerEntero();
@@ -143,13 +167,24 @@ public class VistaConsola implements VistaJuego {
                 }
             } else if (opcion == 7) {
                 controlador.terminarTurno();
+            } else if (opcion == 8) {
+                System.out.print("Ruta donde guardar la partida (ej: datos/partida_guardada.txt): ");
+                String ruta = lector.nextLine();
+                controlador.guardarPartidaEnArchivo(ruta);
+            } else if (opcion == 9) {
+                int numJugador = 1;
+                if (actual == juego.getJugador2()) {
+                    numJugador = 2;
+                }
+                System.out.print("Ruta donde guardar el mazo (ej: datos/mi_mazo.txt): ");
+                String ruta = lector.nextLine();
+                controlador.guardarMazoJugador(numJugador, ruta);
             } else {
                 mostrarError("Opcion no valida");
             }
         }
     }
 
-    
     public void actualizarEstado(Juego juego, int fasePreparacion) {
         Jugador j1 = juego.getJugador1();
         Jugador j2 = juego.getJugador2();
@@ -168,7 +203,7 @@ public class VistaConsola implements VistaJuego {
             }
         }
 
-        System.out.println("\n CAMPO RIVAL - " + rival.getNombre() );
+        System.out.println("\n CAMPO RIVAL - " + rival.getNombre());
         System.out.println("Activo: " + describirPokemon(rival.getPokemonActivo()));
         for (int i = 0; i < rival.getBanca().size(); i++) {
             System.out.println("Banca " + (i + 1) + ": " + describirPokemon(rival.getBanca().get(i)));
@@ -191,13 +226,13 @@ public class VistaConsola implements VistaJuego {
             Carta c = mano.get(i);
             if (c instanceof EvolucionPokemon) {
                 EvolucionPokemon evo = (EvolucionPokemon) c;
-                System.out.println((i + 1) + ". " + evo.getNombre() + " | " + evo.getEtapa() + " - " + evo.getTipo() + " | De: " + evo.getEvolucionaDe() + " | PS: " + evo.getPsMaximos() );
+                System.out.println((i + 1) + ". " + evo.getNombre() + " | " + evo.getEtapa() + " - " + evo.getTipo() + " | De: " + evo.getEvolucionaDe() + " | PS: " + evo.getPsMaximos());
             } else if (c instanceof Pokemon) {
                 Pokemon p = (Pokemon) c;
                 System.out.println((i + 1) + ". " + p.getNombre() + " Basico - " + p.getTipo() + " | PS: " + p.getPsMaximos());
             } else if (c instanceof Entrenador) {
                 Entrenador e = (Entrenador) c;
-                System.out.println((i + 1) + ". " + e.getNombre() + " Entrenador - " + e.getTipo() );
+                System.out.println((i + 1) + ". " + e.getNombre() + " Entrenador - " + e.getTipo());
             }
         }
     }
@@ -216,17 +251,14 @@ public class VistaConsola implements VistaJuego {
             + " | Retirada: " + p.getCostoRetiradaActual();
     }
 
-    
     public void mostrarMensaje(String mensaje) {
-        System.out.println( mensaje);
-    }
-
-    
-    public void mostrarError(String mensaje) {
         System.out.println(mensaje);
     }
 
-    
+    public void mostrarError(String mensaje) {
+        System.out.println("[ERROR] " + mensaje);
+    }
+
     public void pedirReemplazoRival(Juego juego) {
         Jugador rival = juego.getJugadorRival();
         if (rival.getBanca().isEmpty()) {
@@ -235,14 +267,13 @@ public class VistaConsola implements VistaJuego {
         System.out.println("\n--- REEMPLAZO " + rival.getNombre() + "---");
         for (int i = 0; i < rival.getBanca().size(); i++) {
             Pokemon p = rival.getBanca().get(i);
-            System.out.println((i + 1) + " - " + p.getNombre() + " | "  +p.getPs() + "/" + p.getPsMaximos() + " PS");
+            System.out.println((i + 1) + " - " + p.getNombre() + " | " + p.getPs() + "/" + p.getPsMaximos() + " PS");
         }
         System.out.print("Elige el Pokemon de tu banca que pasara a activo: ");
         int indice = leerEntero() - 1;
         controlador.reemplazarPokemonDebilitado(indice);
     }
 
-    
     public void anunciarGanador(String ganador, String detalle) {
         System.out.println("\n-------------------------------------");
         System.out.println("FIN DE LA PARTIDA");
