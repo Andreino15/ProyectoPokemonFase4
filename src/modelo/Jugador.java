@@ -1,4 +1,5 @@
 package modelo;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,10 +25,25 @@ public class Jugador {
         this.banca = new ArrayList<Pokemon>();
     }
 
+    public Jugador(String nombre, Mazo mazoPersonalizado) {
+        this.nombre = nombre;
+        this.mazo = mazoPersonalizado;
+        this.mano = new ArrayList<Carta>();
+        this.banca = new ArrayList<Pokemon>();
+    }
+
+    public Jugador(String nombre, Mazo mazo, List<Carta> mano, Pokemon pokemonActivo, List<Pokemon> banca, int rondasGanadas) {
+        this.nombre = nombre;
+        this.mazo = mazo;
+        this.mano = mano;
+        this.pokemonActivo = pokemonActivo;
+        this.banca = banca;
+        this.rondasGanadas = rondasGanadas;
+    }
+
     public boolean robarCarta() {
-        if (!mazo.getCartas().isEmpty()) {
-            Carta robada = mazo.getCartas().get(0);
-            mazo.getCartas().remove(0);
+        Carta robada = mazo.robarDeArriba();
+        if (robada != null) {
             mano.add(robada);
             return true;
         } else {
