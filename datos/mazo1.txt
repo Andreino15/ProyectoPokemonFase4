@@ -1,3 +1,4 @@
+# Mazo de ejemplo (20 cartas validas - maximo 2 copias por carta)
 POKEMON;Pikachu;Electrico;60;1;Mordisco;1;20;NINGUNO;0;0
 POKEMON;Pikachu;Electrico;60;1;Mordisco;1;20;NINGUNO;0;0
 EVOLUCION;Raichu;Electrico;100;1;Trueno;2;60;Fase 1;Pikachu
