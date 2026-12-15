@@ -1,0 +1,20 @@
+POKEMON;Pikachu;Electrico;60;1;Mordisco;1;20;NINGUNO;0;0
+POKEMON;Pikachu;Electrico;60;1;Mordisco;1;20;NINGUNO;0;0
+EVOLUCION;Raichu;Electrico;100;1;Trueno;2;60;Fase 1;Pikachu
+POKEMON;Charmander;Fuego;60;1;Ascuas;1;30;NINGUNO;0;0
+POKEMON;Charmander;Fuego;60;1;Ascuas;1;30;NINGUNO;0;0
+EVOLUCION;Charmeleon;Fuego;90;2;Garra Ignea;2;50;Fase 1;Charmander
+EVOLUCION;Charizard;Fuego;150;2;Giro Fuego;4;120;Fase 2;Charmeleon
+POKEMON;Zapdos ex;Electrico;130;1;Picotazo;1;30;Tormenta Electrica;3;100
+POKEMON;Moltres ex;Fuego;130;1;Aleteo;1;30;Danza Infernal;3;70
+POKEMON;Mewtwo ex;Psiquico;150;2;Ataque Psiquico;2;50;Psicorrayo;3;150
+ENTRENADOR;Investigacion del Profesor;Soporte;Roba 2 cartas del mazo
+ENTRENADOR;Investigacion del Profesor;Soporte;Roba 2 cartas del mazo
+ENTRENADOR;Pocion;Objeto;Cura 20 PS al Pokemon activo propio
+ENTRENADOR;Pocion;Objeto;Cura 20 PS al Pokemon activo propio
+ENTRENADOR;Pokeball;Objeto;Busca en tu mazo 1 Pokemon basico y ponlo en tu mano
+ENTRENADOR;Pokeball;Objeto;Busca en tu mazo 1 Pokemon basico y ponlo en tu mano
+ENTRENADOR;Turbo Velocidad;Objeto;Reduce en 1 el costo de retirada del Pokemon activo este turno
+ENTRENADOR;Turbo Velocidad;Objeto;Reduce en 1 el costo de retirada del Pokemon activo este turno
+ENTRENADOR;Misty;Soporte;Adjunta hasta 3 energia Agua a uno de tus Pokemon de Agua
+ENTRENADOR;Misty;Soporte;Adjunta hasta 3 energia Agua a uno de tus Pokemon de Agua
